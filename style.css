@@ -1,0 +1,382 @@
+/* ---------- settings ---------- */
+
+:root {
+    --bg: #ffffff;
+    --fg: #333;
+    --fg-hover: #6e6e6e;
+    --btn-background-color: #F79214;
+
+    /* 8px刻みの余白スケール */
+    --space-1: 0.5rem; /* 8px */
+    --space-2: 1rem;   /* 16px */
+    --space-3: 1.5rem; /* 24px */
+    --space-4: 2rem;   /* 32px */
+    --space-5: 3rem;   /* 48px */
+
+    --bar-color: #A2A2A4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--fg);
+    position: relative;
+
+    font-family: "Noto Sans JP", "Lato", system-ui, -apple-system, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, "Hiragino Sans",
+               "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
+
+ul,
+ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    font-weight: 600;
+    font-family: "Lato", sans-serif;
+}
+
+/* ---------- string ---------- */
+h1 {
+    color: var(--fg);
+    font-size: 2.625rem;
+    font-weight: 800;
+    line-height: 3.9375rem;
+    font-family: "Lato", sans-serif;
+}
+
+@media (max-width: 767px) {
+    h1 {
+        font-size: 1.375rem;
+        line-height: 36px;
+    }
+}
+
+
+/* ---------- header ---------- */
+
+.content a {
+    display: block;
+    color: var(--fg);
+    line-height: 14.4px;
+}
+
+.content a:hover {
+    color: var(--fg-hover);
+}
+
+.site-header {
+    background-color: var(--bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    width: 100%;
+    padding: 0 2.25rem;
+    box-shadow: 0px 15px 20px 0px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 10;
+}
+
+.header-img {
+    display: block;
+    height: 20px;
+    width: 185px;
+}
+
+.content-area {
+    display: flex;
+    align-items: center;
+}
+
+.content {
+    text-align: center;
+    margin-right: 45px;
+}
+
+.nav-title {
+    font-size: 0.75rem;
+}
+
+.nav-sub-title {
+    font-size: 0.625rem;
+}
+
+.cta-btn {
+    background-color: var(--btn-background-color);
+    border-radius: 100vh;
+    width: 148px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+    transition: background-color .15s;
+}
+
+.cta-btn a {
+    display: block;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  mix-blend-mode: screen;
+  transition: opacity .15s;
+}
+.cta-btn:hover::after {
+  opacity: .40;
+}
+
+.cta-btn-text {
+    color: var(--bg);
+}
+
+.hamburger {
+    display: none;
+}
+
+/* ---------- main ---------- */
+
+/* ---------- HERO ---------- */
+
+.hero-section {
+    position: relative;
+    height: 739px;
+    z-index: -1;
+}
+
+.hero-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 278px;
+    aspect-ratio: 1 / 1;
+}
+
+.hero-fill {
+    width: 527px;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    top: 84px;
+    left: -70px;
+}
+
+.hero-main {
+    width: 775px;
+    position: absolute;
+    top: -70px;
+    right: 0;
+}
+
+.hero-right {
+    width: 348px;
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+}
+
+.hero-mb-main {
+    display: none;
+}
+
+
+
+
+.hero-container {
+    position: relative;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-top: 13.6875rem;
+    z-index: 5;
+}
+
+.hero-content {
+    width: fit-content;
+}
+
+.hero-logo {
+    position: absolute;
+    top: 114px;
+    left: 427px;
+    z-index: 20;
+}
+
+.hero-title {
+    margin-bottom: var(--space-2);
+}
+
+.hero-cta-btn {
+    display: block;
+    width: 100%;
+    border-radius: 100vh;
+    background-color: var(--btn-background-color);
+    color: var(--bg);
+    font-size: 1rem;
+    font-weight: 400;
+    height: 64px;
+    margin-bottom: var(--space-2);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-sub-text {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 300;
+}
+
+
+
+.footer-jump {
+    max-width: 375px;
+    position: absolute;
+    bottom: 0;
+    right: 4px;
+    z-index: 30;
+    position: fixed;
+}
+
+.footer-cta {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+
+@media (max-width: 1080px) {
+    .content-area { display: none; }
+
+    .site-header { position: fixed; }
+
+    .hamburger {
+        display: inline-block;
+        width: 24px;
+        height: 19px;
+        cursor: pointer;
+        position: relative;
+        border: none;
+        background-color: var(--bg);
+    }
+
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: var(--bar-color);
+        border-radius: 9999px;
+        content: "";
+    }
+    .hamburger span { top: 50%; left: 0; }
+    .hamburger span::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+    .hamburger span::after {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    .hero-container {
+        margin: 0;
+        max-width: none;
+        padding: 279px 36px 0 36px;
+    }
+    .hero-logo  { top: 174px; left: 463px; }
+    .hero-left  { width: 338px; }
+    .hero-fill  { top: 144px; }
+    .hero-main  { top: -10px; }
+    .hero-right { bottom: 10px; }
+}
+
+@media (max-width: 767px) {
+
+    .site-header {
+        padding: 0 var(--space-2);
+    }
+    .header-img {
+        height: 16px;
+        width: auto;
+    }
+
+    main {
+        padding-top: 52px;
+    }
+
+    .hero-pc {
+        display: none;
+    }
+    .hero-mb-main {
+        display: block;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+    .hero-container {
+        padding: 0 16px 30px 16px;
+    }
+    .hero-logo {
+        width: 102px;
+        height: 102px;
+        top: -21px;
+        left: 241px;
+    }
+}
+
+
+@media (max-width: 414px) {
+    .site-header {
+        height: 48px;
+    }
+
+    .hamburger {
+        width: 18px;
+        height: 14px;
+    }
+
+    main {
+        padding-top: 48px;
+    }
+
+    .footer-jump {
+        max-width: none;
+        width: 100%;
+        background-color: #F4F5F7;
+        height: 114px;
+        left: 0;
+        bottom: 0;
+    }
+
+    .footer-cta {
+        margin-top: 8px;
+    }
+}
+
